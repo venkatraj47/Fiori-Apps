@@ -1,0 +1,285 @@
+<mvc:View
+    controllerName="app.sap.processorder.controller.NeedReorderList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+<Page
+    title="Upcoming Reorder Requirements"
+    showNavButton="true"
+    navButtonPress=".onNavBack">
+
+        <content>
+
+        <VBox class="sapUiMediumMargin">
+
+        <Panel
+            headerText="Chemicals Required For Upcoming Process Orders">
+
+        <Table
+            items="{ReorderModel>/materials}">
+
+        <columns>
+
+        <Column>
+        <Text text="Chemical"/>
+        </Column>
+
+        <Column>
+        <Text text="Current Stock"/>
+        </Column>
+
+        <Column>
+        <Text text="Required Qty"/>
+        </Column>
+
+        <Column>
+        <Text text="Shortage"/>
+        </Column>
+
+        <Column>
+        <Text text="Status"/>
+        </Column>
+
+        </columns>
+
+        <items>
+
+        <ColumnListItem>
+
+        <cells>
+
+        <Text text="{ReorderModel>MaterialName}"/>
+
+        <Text text="{ReorderModel>Stock}"/>
+
+        <Text text="{ReorderModel>ReorderLevel}"/>
+
+        <Text text="{ReorderModel>Shortage}"/>
+
+        <ObjectStatus
+            text="{ReorderModel>Status}"
+            state="Error"/>
+
+        </cells>
+
+        </ColumnListItem>
+
+        </items>
+
+        </Table>
+
+        </Panel>
+
+        </VBox>
+
+
+
+<!-- <HBox id="_IDGenHBox" justifyContent="SpaceAround" class="sapUiMediumMarginBottom" >
+                <GenericTile
+                    header="Available Chemicals">
+
+                    <TileContent>
+                        <NumericContent
+                            value="{Dashboard>/TotalChemicals}" /> 
+                    </TileContent>
+
+                </GenericTile>
+
+                <!-- <GenericTile
+                    header="Total Stock">
+
+                    <TileContent>
+                        <NumericContent
+                            value="{Dashboard>/TotalStock}" />
+                    </TileContent>
+
+                </GenericTile> -->
+
+                <GenericTile
+                    header="Inventory Value">
+
+                    <TileContent>
+                        <NumericContent
+                            value="{Dashboard>/InventoryValue}" />
+                    </TileContent>
+
+                </GenericTile>
+</HBox>  -->
+
+<!-- <Table
+    id="stockTable"
+    items="{StockModel>/materials}">
+
+    <columns>
+
+        <Column>
+            <Text text="MaterialName"/>
+        </Column>
+
+        <Column>
+            <Text text="MaterialId"/>
+        </Column>
+
+        <Column>
+            <Text text="StorageLocation"/>
+        </Column>
+
+        <Column>
+            <Text text="Stock"/>
+        </Column>
+
+        <Column>
+            <Text text="Current Price"/>
+        </Column>
+
+        <Column>
+            <Text text="StockDate"/>
+        </Column>
+
+        <Column>
+            <Text text="RestockDate"/>
+        </Column>
+
+        <Column>
+            <Text text="Supplier"/>
+        </Column>
+
+    </columns>
+
+    <items>
+
+        <ColumnListItem
+            type="Active"
+            press=".onMaterialPress">
+
+            <cells>
+
+                <Text text="{StockModel>MaterialName}" />
+
+                <Text text="{StockModel>Stock}" />
+
+                <Text text="{StockModel>LastWeekUsage}" />
+
+                <Text text="{StockModel>LastMonthUsage}" />
+
+                <Text text="₹ {StockModel>CurrentPrice}" />
+
+                <Text text="{StockModel>FutureRequirement}" />
+
+                <ObjectStatus
+                    text="{StockModel>Status}"
+                    state="Success"/>
+
+            </cells>
+
+        </ColumnListItem>
+
+    </items>
+
+</Table> -->
+
+<!-- <VBox
+    id="chemicalCard"
+    visible="true"
+    class="materialCard">
+
+    <Title
+        text="Chemical Details"
+        level="H3"/>
+
+    <HBox id="_IDGenHBox1">
+
+       
+
+        <VBox id="_IDGenVBox"
+            class="sapUiMediumMarginBegin">
+
+            <ObjectAttribute
+                title="Chemical"
+                text="{SelectedMaterial>/MaterialName}" />
+
+            <ObjectAttribute
+                title="Grade"
+                text="{SelectedMaterial>/Grade}" />
+
+            <ObjectAttribute
+                title="Storage"
+                text="{SelectedMaterial>/StorageLocation}" />
+
+            <ObjectAttribute
+                title="Quality"
+                text="{SelectedMaterial>/Quality}" />
+
+            <ObjectAttribute
+                title="Last Purchase Qty"
+                text="{SelectedMaterial>/LastPurchaseQty}" />
+
+            <ObjectAttribute
+                title="Last Purchase Price"
+                text="₹ {SelectedMaterial>/LastPurchasePrice}" />
+
+            <ObjectAttribute
+                title="Current Price"
+                text="₹ {SelectedMaterial>/CurrentPrice}" />
+
+        </VBox>
+
+    </HBox>
+
+</VBox> -->
+
+<!-- <Panel
+    id="materialInfoPanel"
+    visible="true"
+    headerText="Chemical Analytics"
+    class="sapUiMediumMarginTop">
+
+    <HBox id="_IDGenHBox1">
+
+      
+
+        <VBox class="sapUiMediumMarginBegin">
+
+            <ObjectAttribute
+                title="Material"
+                text="{SelectedMaterial>/MaterialName}"/>
+
+            <ObjectAttribute
+                title="Grade"
+                text="{SelectedMaterial>/Grade}"/>
+
+            <ObjectAttribute
+                title="Storage"
+                text="{SelectedMaterial>/StorageLocation}"/>
+
+            <ObjectAttribute
+                title="Available Stock"
+                text="{SelectedMaterial>/Stock} KG"/>
+
+            <ObjectAttribute
+                title="Current Market Price"
+                text="₹ {SelectedMaterial>/CurrentPrice}"/>
+
+            <ObjectAttribute
+                title="Last Week Usage"
+                text="{SelectedMaterial>/LastWeekUsage} KG"/>
+
+            <ObjectAttribute
+                title="Monthly Usage"
+                text="{SelectedMaterial>/MonthlyUsage} KG"/>
+
+            <ObjectAttribute
+                title="Quality"
+                text="{SelectedMaterial>/Quality}"/>
+
+        </VBox>
+
+    </HBox>
+
+</Panel> -->
+
+        </content>
+
+</Page>
+
+</mvc:View>

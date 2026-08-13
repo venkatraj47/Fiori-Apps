@@ -1,0 +1,175 @@
+<mvc:View
+    controllerName="app.sap.processorder.controller.StockAvailableList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Stock Available"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+        
+<!-- summary -->
+<HBox
+    justifyContent="SpaceAround"
+    class="sapUiMediumMargin">
+
+    <VBox alignItems="Center">
+
+        <Button
+            text="Available"
+            type="Accept"
+            press=".onAvailablePress"/>
+
+        <Text
+            text="{Materials>/summary/available}"
+            class="countText"/>
+
+    </VBox>
+
+    <VBox alignItems="Center">
+
+        <Button
+            text="Low Stock"
+            type="Attention"
+            press=".onLowStockPress"/>
+
+        <Text
+            text="{Materials>/summary/lowStock}"
+            class="countText"/>
+
+    </VBox>
+
+    <VBox alignItems="Center">
+
+        <Button
+            text="Out Of Stock"
+            type="Reject"
+            press=".onOutOfStockPress"/>
+
+        <Text
+            text="{Materials>/summary/outOfStock}"
+            class="countText"/>
+
+    </VBox>
+
+</HBox>
+
+<Button
+    text="All Materials"
+    press=".onShowAll"/>
+
+<List
+    id="chemicalList"
+    items="{Materials>/filteredMaterials}"
+    mode="SingleSelectMaster"
+    selectionChange=".onChemicalSelect">
+
+    <ObjectListItem
+        title="{Materials>MaterialName}"
+        number="{Materials>Stock}"
+        numberUnit="{Materials>Unit}"
+        type="Navigation">
+
+        <firstStatus>
+            <ObjectStatus
+                text="{Materials>MaterialId}"
+                state="Information"/>
+        </firstStatus>
+
+        <attributes>
+
+            <ObjectAttribute
+                title="Storage Area"
+                text="{Materials>StorageLocation}" />
+
+            <ObjectAttribute
+                title="Process Order"
+                text="{Materials>OrderName}" />
+
+        </attributes>
+
+    </ObjectListItem>
+
+</List>
+
+
+<!-- <VBox class="sapUiMediumMargin">
+
+    <HBox
+        justifyContent="SpaceAround"
+        alignItems="Center">
+
+        <VBox alignItems="Center">
+            <Text
+                text="Available"
+                class="availableText"/>
+            <Text
+                text="{Materials>/summary/available}"
+                class="countText"/>
+        </VBox>
+
+        <VBox alignItems="Center">
+            <Text
+                text="Low Stock"
+                class="lowStockText"/>
+            <Text
+                text="{Materials>/summary/lowStock}"
+                class="countText"/>
+        </VBox>
+
+        <VBox alignItems="Center">
+            <Text
+                text="Out of Stock"
+                class="outStockText"/>
+            <Text
+                text="{Materials>/summary/outOfStock}"
+                class="countText"/>
+        </VBox>
+
+    </HBox>
+
+</VBox> -->
+
+
+<!-- <List
+    id="chemicalList"
+    items="{Materials>/materials}"
+    mode="SingleSelectMaster"
+    selectionChange=".onChemicalSelect">
+
+    <ObjectListItem
+        title="{Materials>MaterialName}"
+        number="{Materials>Stock}"
+        numberUnit="{Materials>Unit}"
+        type="Navigation">
+
+        <firstStatus>
+            <ObjectStatus
+                text="{Materials>MaterialId}"
+                state="Information"/>
+        </firstStatus>
+
+        <attributes>
+
+            <ObjectAttribute
+                title="Storage"
+                text="{Materials>StorageLocation}" />
+
+            <ObjectAttribute
+                title="Order"
+                text="{Materials>OrderName}" />
+
+        </attributes>
+
+    </ObjectListItem>
+
+</List> -->
+
+
+        </content>
+
+    </Page>
+
+</mvc:View>

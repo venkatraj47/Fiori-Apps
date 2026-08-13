@@ -1,0 +1,130 @@
+<mvc:View
+    controllerName="app.sap.processorder.controller.ChemicalDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:viz="sap.viz.ui5.controls"
+xmlns:viz.data="sap.viz.ui5.data"
+xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+    <Page
+        title="Chemical Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <ObjectHeader
+                title="{SelectedChemical>/MaterialName}"
+                intro="{SelectedChemical>/MaterialId}"
+                number="{SelectedChemical>/Stock}"
+                numberUnit="{SelectedChemical>/Unit}" />
+
+            <HBox
+                justifyContent="SpaceAround"
+                class="sapUiMediumMargin">
+
+                <VBox alignItems="Center">
+
+                    <Title text="Purchase Date"/>
+
+                    <Text
+                        text="{SelectedChemical>/StockDate}" />
+
+                </VBox>
+
+                <VBox alignItems="Center">
+
+                    <Title text="Last Week Usage"/>
+
+                    <ObjectNumber
+                        number="{SelectedChemical>/LastWeekUsage}"
+                        unit="KG"/>
+
+                </VBox>
+
+                <VBox alignItems="Center">
+
+                    <Title text="Monthly Usage"/>
+
+                    <ObjectNumber
+                        number="{SelectedChemical>/MonthlyUsage}"
+                        unit="KG"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Panel
+                headerText="Chemical Information">
+
+                <form:SimpleForm>
+
+                    <Label text="Current Stock"/>
+                    <Text
+                        text="{SelectedChemical>/Stock}" />
+
+                    <Label text="Current Price"/>
+                    <Text
+                        text="{SelectedChemical>/CurrentPrice}" />
+
+                    <Label text="Storage Area"/>
+                    <Text
+                        text="{SelectedChemical>/StorageLocation}" />
+
+                    <Label text="Supplier"/>
+                    <Text
+                        text="{SelectedChemical>/Supplier}" />
+
+                    <Label text="Quality"/>
+                    <Text
+                        text="{SelectedChemical>/Quality}" />
+
+                </form:SimpleForm>
+
+            </Panel>
+
+<Panel
+    headerText="Weekly Consumption Analysis"
+    class="sapUiMediumMarginTop">
+
+    <viz:VizFrame
+        id="weeklyUsageChart"
+        vizType="column"
+        width="100%"
+        height="400px">
+
+        <viz:dataset>
+
+            <viz.data:FlattenedDataset
+                data="{SelectedChemical>/WeeklyUsage}">
+
+                <viz.data:dimensions>
+
+                    <viz.data:DimensionDefinition
+                        name="Week"
+                        value="{SelectedChemical>Week}" />
+
+                </viz.data:dimensions>
+
+                <viz.data:measures>
+
+                    <viz.data:MeasureDefinition
+                        name="Quantity"
+                        value="{SelectedChemical>Quantity}" />
+
+                </viz.data:measures>
+
+            </viz.data:FlattenedDataset>
+
+        </viz:dataset>
+
+    </viz:VizFrame>
+
+</Panel>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

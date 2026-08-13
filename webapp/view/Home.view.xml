@@ -1,0 +1,63 @@
+<mvc:View controllerName="app.sap.processorder.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}" class="farmBackground">
+    <content>
+        <VBox class="sapUiMediumMarginTop">
+            <HBox width="80%" justifyContent="SpaceAround" class="sapUiMediumMarginBottom">
+                <GenericTile header="Process Orders" press=".onProcessOrderTilePress">
+                    <TileContent>
+                     <NumericContent value="16"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile header="Stock Available" press=".onStockAvailableTilePress">
+                    <TileContent>
+                     <NumericContent value="12500"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile header="Need Reorder" press="onNeedReorderTilePress">
+                    <TileContent>
+                     <NumericContent value="4"/>
+                    </TileContent>
+                </GenericTile>
+            </HBox>
+            <List
+                    id="orderList"
+                    class="sapUiMediumMarginBottom"
+                    headerText="Process Orders"
+                    items="{/processOrders}"
+                    itemPress=".onOrderPress"
+                    mode="SingleSelectMaster">
+
+                    <StandardListItem
+                    title="{OrderId}"
+                    description="{OrderName}"
+                    type="Navigation"/>
+            </List>      
+            <!-- <Table
+                id="materialTable"
+                headerText="Materials">
+                <columns>
+
+                    <Column>
+                    <Text text="Material"/>
+                    </Column>
+
+                    <Column>
+                    <Text text="Stock"/>
+                    </Column>
+
+                    <Column>
+                    <Text text="Status"/>
+                    </Column>
+
+                    </columns>   
+                    
+            </Table>                         -->
+
+        </VBox>
+    </content>
+    </Page>
+</mvc:View>

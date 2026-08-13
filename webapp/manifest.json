@@ -1,0 +1,155 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "app.sap.processorder",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "c294a7f1-84b7-4737-9ace-49ab5f6778df"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "orders-display": {
+          "semanticObject": "orders",
+          "action": "display",
+          "title": "{{orders-display.flpTitle}}",
+          "subTitle": "{{orders-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "app.sap.processorder.i18n.i18n"
+        }
+      },
+      "ChemicalData":{
+        "type":"sap.ui.model.json.JSONModel",
+        "uri":"model/mockdata/chemicalData.json"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "app.sap.processorder.view",
+        "async": true,
+        "viewPath": "app.sap.processorder.view"
+      },
+      "routes": [
+        {
+          "name": "RouteHome",
+          "pattern": ":?query:",
+          "target": [
+            "TargetHome"
+          ]
+        },
+        {
+          "name": "RouteMaterialDetails",
+          "pattern": "MaterialDetails/{chemicalId}",
+          "target": [
+            "TargetMaterialDetails"
+          ]
+        },
+        {
+          "name": "StockAvailableList",
+          "pattern": "StockAvailableList/{filter}",
+          "target": ["StockAvailableList"]
+        },
+        {
+          "name": "NeedReorderList",
+          "pattern": "NeedReorderList/{filter}",
+          "target": ["NeedReorderList"]
+        },
+        {
+          "name": "ChemicalDetails",
+          "pattern": "ChemicalDetails/{materialId}",
+          "target": "ChemicalDetails"
+      }
+        
+      ],
+      "targets": {
+        "TargetHome": {
+          "id": "Home",
+          "name": "Home"
+        },
+        "TargetMaterialDetails": {
+          "id": "MaterialDetails",
+          "name": "MaterialDetails"
+        },
+        "StockAvailableList": {
+          "id": "StockAvailableList",
+          "name": "StockAvailableList"
+        },
+        "NeedReorderList": {
+          "id": "NeedReorderList",
+          "name": "NeedReorderList"
+        },
+        "ChemicalDetails": {
+          "id": "ChemicalDetails",
+          "name": "ChemicalDetails"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "app.sap.processorder.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,130 @@
+<mvc:View
+    controllerName="app.sap.processorder.controller.MaterialDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+     xmlns:f="sap.ui.layout.form">
+
+    <Page
+        title="Material Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="matdetailBackground" >
+
+        <content>
+
+            <VBox id="_IDGenVBox1" alignItems="Center" width="100%">
+                <Title id="_IDGenTitle1" text="Welcome to {ChemicalData>OrderName}" level="H3" titleStyle="H3" class="whiteTitle" />
+            </VBox>
+ 
+            <Table
+            items="{ChemicalData>Materials}">
+
+                <columns>
+                <Column>
+                    <Text text="Material"/>
+                </Column>
+
+                <Column>
+                    <Text text="Stock"/>
+                </Column>
+
+                <Column>
+                    <Text text="Reorder Level"/>
+                </Column>
+
+                <Column>
+                    <Text text="Status"/>
+                </Column>
+                </columns>
+
+            <items>
+            <ColumnListItem type="Active" press=".onMaterialSelect">
+                <cells>
+                    <Text text="{ChemicalData>MaterialName}"/>
+
+                    <Text text="{ChemicalData>Stock}"/>
+
+                    <Text text="{ChemicalData>ReorderLevel}"/>
+
+                    <!-- <ObjectStatus
+                    text="{ChemicalData>Status}"
+                    state="{
+                        = ${ChemicalData>Status} === 'Available' ? 'Success' :
+                        ${ChemicalData>Status} === 'Low Stock' ? 'Warning' :
+                        ${ChemicalData>Status} === 'Out Of Stock' ? 'Error' :
+                        'None'}"/> -->
+                    <ObjectStatus id="_IDGenObjectStatus"
+                    text="{ChemicalData>Status}"
+                    icon="{= ${ChemicalData>Status} === 'Available'
+                        ? 'sap-icon://accept'
+                        : ${ChemicalData>Status} === 'Low Stock'
+                        ? 'sap-icon://alert'
+                        : 'sap-icon://error'}"
+                    state="{
+                        path: 'ChemicalData>Status',
+                        formatter: '.getStatusState'
+                    }"/>
+                </cells>
+            </ColumnListItem>
+            </items>
+            </Table>
+
+            <Panel
+            id="materialPanel"
+            headerText="Material Information"
+            visible="false"
+            class="sapUiMediumMarginTop">
+
+            <HBox alignItems="Start">
+
+                
+                <Image src="{SelectedMaterial>/Image}" height="200px"/>
+                <VBox class="sapUiMediumMarginBegin">
+
+                    <ObjectAttribute
+                        title="Material"
+                        text="{SelectedMaterial>/MaterialName}"/>
+
+                    <ObjectAttribute
+                        title="Storage Location"
+                        text="{SelectedMaterial>/StorageLocation}"/>
+
+                    <ObjectAttribute
+                        title="Quantity"
+                        text="{SelectedMaterial>/Stock} {SelectedMaterial>/Unit}"/>
+
+                    <ObjectAttribute
+                        title="Quality"
+                        text="{SelectedMaterial>/Quality}"/>
+
+                    <ObjectAttribute
+                        title="Stock Date"
+                        text="{SelectedMaterial>/StockDate}"/>
+
+                    <ObjectAttribute
+                        title="Restock Date"
+                        text="{SelectedMaterial>/RestockDate}"/>
+
+                    <ObjectStatus id="_IDGenObjectStatus1"
+                    text="{SelectedMaterial>/Status}"
+                    icon="{= ${SelectedMaterial>/Status} === 'Available'
+                        ? 'sap-icon://accept'
+                        : ${SelectedMaterial>/Status} === 'Low Stock'
+                        ? 'sap-icon://alert'
+                        : 'sap-icon://error'}"
+                    state="{
+                        path: 'SelectedMaterial>/Status',
+                        formatter: '.getStatusState'
+                    }"/>
+
+                </VBox>
+
+            </HBox>
+
+</Panel>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,40 @@
+/* Enter your custom styles here */
+.farmBackground {
+    background-image: url("https://www.shutterstock.com/image-photo/chemical-products-warehouse-barrels-petroleum-600nw-2603262379.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+.matdetailBackground {
+    background-image: url("https://media.istockphoto.com/id/1614297985/photo/checking-on-the-hazardous-chemical-material-information-form.jpg?s=170667a&w=0&k=20&c=mvH7UaDYBahqBugysh7Pv71KaU4YQnnydvtzjtd1dr0=");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+.whiteTitle {
+    color: white !important;
+}
+.availableText {
+    color: #107e3e;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.lowStockText {
+    color: #e9730c;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.outStockText {
+    color: #bb0000;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.countText {
+    font-size: 2rem;
+    font-weight: bold;
+}

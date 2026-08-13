@@ -1,0 +1,413 @@
+{
+  "processOrders": [
+    {
+      "OrderId": "PO1001",
+      "OrderName": "Sulfuric Acid Production",
+      "Plant": "Plant A",
+      "Materials": [
+        {
+          "MaterialId": "CHEM001",
+          "MaterialName": "Sulfuric Acid",
+          "Image": "image-url",
+          "Grade": "Industrial Grade 98%",
+          "Stock": 5000,
+          "Unit": "KG",
+          "StorageLocation": "Tank-A",
+          "Quality": "Excellent",
+          "StockDate": "07-08-2026",
+          "RestockDate": "15-08-2026",
+          "CurrentPrice": 60,
+          "Supplier": "ABC Chemicals Ltd",
+          "LastWeekUsage": 850,
+          "MonthlyUsage": 3200,
+
+          "UsedInOrders": [
+            {
+              "OrderId": "PO1001",
+              "OrderName": "Sulfuric Acid Production",
+              "ConsumedQty": 1200
+            },
+            {
+              "OrderId": "PO1002",
+              "OrderName": "Fertilizer Production",
+              "ConsumedQty": 800
+            }
+          ],
+
+          "WeeklyUsage": [
+            {
+              "Week": "Week-1",
+              "Quantity": 500
+            },
+            {
+              "Week": "Week-2",
+              "Quantity": 700
+            },
+            {
+              "Week": "Week-3",
+              "Quantity": 850
+            },
+            {
+              "Week": "Week-4",
+              "Quantity": 1150
+            }
+          ],
+
+          "ReorderLevel": 1000,
+          "Status": "Available"
+        },
+
+        {
+          "MaterialId": "CHEM002",
+          "MaterialName": "Vanadium Pentoxide",
+          "Image": "image-url",
+          "Grade": "Industrial",
+          "Stock": 300,
+          "Unit": "KG",
+          "StorageLocation": "Tank-B",
+          "Quality": "Good",
+          "StockDate": "06-08-2026",
+          "RestockDate": "12-08-2026",
+          "CurrentPrice": 450,
+          "Supplier": "XYZ Chemicals Ltd",
+          "LastWeekUsage": 250,
+          "MonthlyUsage": 950,
+
+          "UsedInOrders": [
+            {
+              "OrderId": "PO1001",
+              "OrderName": "Sulfuric Acid Production",
+              "ConsumedQty": 250
+            }
+          ],
+
+          "WeeklyUsage": [
+            {
+              "Week": "Week-1",
+              "Quantity": 50
+            },
+            {
+              "Week": "Week-2",
+              "Quantity": 80
+            },
+            {
+              "Week": "Week-3",
+              "Quantity": 60
+            },
+            {
+              "Week": "Week-4",
+              "Quantity": 80
+            }
+          ]
+        }
+      ]
+          },
+    {
+      "OrderId": "PO1002",
+      "OrderName": "Nitric Acid Batch",
+      "Plant": "Plant B",
+      "Materials": [
+        {
+          "MaterialId": "CHEM003",
+          "MaterialName": "Nitric Acid",
+          "Image": "https://5.imimg.com/data5/SELLER/Default/2021/8/SX/HH/MW/108270669/liquid-nitric-acid-1000x1000.jpg",
+          "Stock": 1200,
+          "Unit": "KG",
+          "StorageLocation": "Tank-B",
+          "Quality": "Excellent",
+          "StockDate": "06-08-2026",
+          "RestockDate": "18-08-2026",
+          "ReorderLevel": 500,
+          "Status": "Available"
+        },
+        {
+        "MaterialId": "CHEM004",
+        "MaterialName": "Ammonia",
+        "Image": "https://tse3.mm.bing.net/th/id/OIP.DFbwMc1_KpxWI_K0yWmsRQHaJr?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "Stock": 0,
+        "Unit": "KG",
+        "StorageLocation": "Tank-D",
+        "Quality": "Not Available",
+        "StockDate": "06-08-2026",
+        "RestockDate": "09-08-2026",
+        "ReorderLevel": 300,
+        "Status": "Out Of Stock"
+      }
+      ]
+    },
+    {
+      "OrderId": "PO1003",
+      "OrderName": "Caustic Soda Manufacturing",
+      "Plant": "Plant A",
+      "Materials": [
+        {
+        "MaterialId": "CHEM004",
+        "MaterialName": "Caustic Soda",
+        "Image": "https://tse2.mm.bing.net/th/id/OIP.6wHoGOtwp1CgfLHAbEKCHQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "Stock": 250,
+        "Unit": "KG",
+        "StorageLocation": "Tank-C",
+        "Quality": "Good",
+        "StockDate": "05-08-2026",
+        "RestockDate": "14-08-2026",
+        "ReorderLevel": 500,
+        "Status": "Low Stock"
+      }
+      ]
+    },
+    {
+      "OrderId": "PO1004",
+      "OrderName": "Ethanol Production",
+      "Plant": "Plant C",
+      "Materials": [
+        {
+        "MaterialId": "CHEM005",
+        "MaterialName": "Ethanol",
+        "Image": "https://www.shutterstock.com/image-photo/ethanol-glasshazardous-chemicals-symbols-on-600nw-2285732015.jpg",
+        "Stock": 3500,
+        "Unit": "L",
+        "StorageLocation": "Storage-A1",
+        "Quality": "Premium",
+        "StockDate": "07-08-2026",
+        "RestockDate": "20-08-2026",
+        "ReorderLevel": 1000,
+        "Status": "Available"
+      }
+      ]
+    },
+    {
+      "OrderId": "PO1005",
+      "OrderName": "Methanol Processing",
+      "Plant": "Plant B",
+      "Materials": [
+        {
+        "MaterialId": "CHEM006",
+        "MaterialName": "Methanol",
+        "Image": "https://tse4.mm.bing.net/th/id/OIP.HayRkNDViO4tlZmzzsHmHQHaI0?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "Stock": 1800,
+        "Unit": "L",
+        "StorageLocation": "Storage-A2",
+        "Quality": "Good",
+        "StockDate": "04-08-2026",
+        "RestockDate": "17-08-2026",
+        "ReorderLevel": 1000,
+        "Status": "Available"
+      }
+      ]
+    },
+    {
+      "OrderId": "PO1006",
+      "OrderName": "Acetic Acid Mixing",
+      "Plant": "Plant D",
+      "Materials": [
+        {
+        "MaterialId": "CHEM007",
+        "MaterialName": "Acetic Acid",
+        "Image": "https://media.sciencephoto.com/image/c0363958/800wm/C0363958-Acetic_acid.jpg",
+        "Stock": 400,
+        "Unit": "KG",
+        "StorageLocation": "Tank-D",
+        "Quality": "Good",
+        "StockDate": "03-08-2026",
+        "RestockDate": "10-08-2026",
+        "ReorderLevel": 600,
+        "Status": "Low Stock"
+      }
+      ]
+    },
+    {
+      "OrderId": "PO1007",
+      "OrderName": "Phosphoric Acid Production",
+      "Plant": "Plant C",
+      "Materials": [
+        {
+          "MaterialId": "CHEM009",
+          "MaterialName": "Phosphoric Acid",
+          "Image": "https://5.imimg.com/data5/SELLER/Default/2024/1/376794440/JM/AF/AR/63203167/liquid-phosphoric-acid-85-1000x1000.jpeg",
+          "Stock": 2800,
+          "Unit": "KG",
+          "StorageLocation": "Tank-E",
+          "Quality": "Excellent",
+          "StockDate": "07-08-2026",
+          "RestockDate": "25-08-2026",
+          "ReorderLevel": 1000,
+          "Status": "Available"
+        }
+      ]
+    },
+    {
+      "OrderId": "PO1008",
+      "OrderName": "Sodium Carbonate Process",
+      "Plant": "Plant A",
+      "Materials": [
+        {
+        "MaterialId": "CHEM009",
+        "MaterialName": "Sodium Carbonate",
+        "Image": "https://tse2.mm.bing.net/th/id/OIP.S4K8vynBdtoMHO91M74MfwHaFD?w=283&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+        "Stock": 2200,
+        "Unit": "KG",
+        "StorageLocation": "Warehouse-A",
+        "Quality": "Excellent",
+        "StockDate": "01-08-2026",
+        "RestockDate": "21-08-2026",
+        "ReorderLevel": 800,
+        "Status": "Available"
+      }
+      ]
+    },
+    {
+      "OrderId": "PO1009",
+      "OrderName": "Liquid Chlorine Packaging",
+      "Plant": "Plant D",
+      "Materials": [
+        {
+        "MaterialId": "CHEM010",
+        "MaterialName": "Liquid Chlorine",
+        "Image": "https://unitedvco.com/wp-content/uploads/2024/10/Liquid-Chlorine.jpg",
+        "Stock": 0,
+        "Unit": "KG",
+        "StorageLocation": "Tank-F",
+        "Quality": "Not Available",
+        "StockDate": "28-07-2026",
+        "RestockDate": "09-08-2026",
+        "ReorderLevel": 500,
+        "Status": "Out Of Stock"
+      }
+      ]
+    },
+{
+  "OrderId": "PO1015",
+  "OrderName": "Boric Acid Refinement",
+  "Materials": [
+    {
+      "MaterialId": "CHEM016",
+      "MaterialName": "Boric Acid",
+      "Image": "https://tse4.mm.bing.net/th/id/OIP.utH9hHjZygspz4oO3vO3fgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "Stock": 75,
+      "Unit": "KG",
+      "StorageLocation": "Warehouse-BR1",
+      "Quality": "Fair",
+      "StockDate": "05-08-2026",
+      "RestockDate": "10-08-2026",
+      "ReorderLevel": 300,
+      "Status": "Low Stock"
+    }
+  ]
+},
+{
+  "OrderId": "PO1016",
+  "OrderName": "Citric Acid Processing",
+  "Materials": [
+    {
+      "MaterialId": "CHEM017",
+      "MaterialName": "Citric Acid",
+      "Image": "https://tse3.mm.bing.net/th/id/OIP.P18YS3_vAMGYkBHf4KvdvQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "Stock": 700,
+      "Unit": "KG",
+      "StorageLocation": "Warehouse-C",
+      "Quality": "Excellent",
+      "StockDate": "06-08-2026",
+      "RestockDate": "18-08-2026",
+      "ReorderLevel": 300,
+      "Status": "Available"
+    }
+  ]
+},
+{
+  "OrderId": "PO1017",
+  "OrderName": "Urea Solution Blending",
+  "Materials": [
+    {
+      "MaterialId": "CHEM018",
+      "MaterialName": "Urea Solution",
+      "Image": "https://tse3.mm.bing.net/th/id/OIP.L3a6Ixe6xbPYyGqPudKFKwHaHa?w=178&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+      "Stock": 4000,
+      "Unit": "L",
+      "StorageLocation": "Tank-U1",
+      "Quality": "Premium",
+      "StockDate": "05-08-2026",
+      "RestockDate": "22-08-2026",
+      "ReorderLevel": 1500,
+      "Status": "Available"
+    }
+  ]
+},
+{
+  "OrderId": "PO1018",
+  "OrderName": "Zinc Oxide Manufacturing",
+  "Materials": [
+    {
+      "MaterialId": "CHEM019",
+      "MaterialName": "Zinc Oxide",
+      "Image": "https://t4.ftcdn.net/jpg/05/28/21/61/360_F_528216113_Zb68QSeauRi7FjNysN1agWqULTPvHEwo.jpg",
+      "Stock": 0,
+      "Unit": "KG",
+      "StorageLocation": "Warehouse-Z",
+      "Quality": "Not Available",
+      "StockDate": "01-08-2026",
+      "RestockDate": "09-08-2026",
+      "ReorderLevel": 500,
+      "Status": "Out Of Stock"
+    }
+  ]
+},
+{
+  "OrderId": "PO1019",
+  "OrderName": "Magnesium Chloride Production",
+  "Materials": [
+    {
+      "MaterialId": "CHEM020",
+      "MaterialName": "Magnesium Chloride",
+      "Image": "https://image.made-in-china.com/2f0j00SGlbyZnhfugL/Magnesium-Chloride-99-Mgcl2-6H2O-Magnesium-Chloride-Hexahydrate.jpg",
+      "Stock": 1300,
+      "Unit": "KG",
+      "StorageLocation": "Tank-M1",
+      "Quality": "Good",
+      "StockDate": "07-08-2026",
+      "RestockDate": "25-08-2026",
+      "ReorderLevel": 600,
+      "Status": "Available"
+    }
+  ]
+},
+{
+  "OrderId": "PO1020",
+  "OrderName": "Sodium Sulfate Preparation",
+  "Materials": [
+    {
+      "MaterialId": "CHEM021",
+      "MaterialName": "Sodium Sulfate",
+      "Image": "https://5.imimg.com/data5/SELLER/Default/2025/3/495730337/PG/ZR/YO/106279078/78-sodium-sulfate-1-1000x1000.jpg",
+      "Stock": 2600,
+      "Unit": "KG",
+      "StorageLocation": "Warehouse-S",
+      "Quality": "Excellent",
+      "StockDate": "03-08-2026",
+      "RestockDate": "20-08-2026",
+      "ReorderLevel": 1000,
+      "Status": "Available"
+    }
+  ]
+},
+{
+  "OrderId": "PO1021",
+  "OrderName": "Sodium Bicarbonate Packaging",
+  "Materials": [
+    {
+      "MaterialId": "CHEM022",
+      "MaterialName": "Sodium Bicarbonate",
+      "Image": "https://tse3.mm.bing.net/th/id/OIP.elcGS9itU5-waDWnLU-8oQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "Stock": 1400,
+      "Unit": "KG",
+      "StorageLocation": "Warehouse-B",
+      "Quality": "Excellent",
+      "StockDate": "04-08-2026",
+      "RestockDate": "21-08-2026",
+      "ReorderLevel": 700,
+      "Status": "Available"
+    }
+  ]
+}
+  ]
+}
+     
